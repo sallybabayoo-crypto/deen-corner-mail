@@ -1,0 +1,43 @@
+{
+  "name": "deen-corner-mail",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Deen Corner Mail \u2014 monthly Islamic happy mail club website (React + Netlify Functions + Postgres + Paystack)",
+  "scripts": {
+    "dev": "vite --config vite.dev.config.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "waitlist:import": "tsx scripts/import-waitlist.ts",
+    "paystack:create-plan": "tsx scripts/create-plan.ts",
+    "db:embed": "tsx scripts/embed-migrations.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "motion": "^12.43.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@netlify/functions": "^6.1.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

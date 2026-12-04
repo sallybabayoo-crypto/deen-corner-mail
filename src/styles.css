@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* ── Deen Corner Mail design tokens ───────────────────────────────────────── */
+@theme {
+  --color-navy: #26344C;
+  --color-navy-soft: #3B4964;
+  --color-ivory: #FAF7F2;
+  --color-paper: #F4EEE5;
+  --color-olive: #7D856D;
+  --color-olive-deep: #5E6651;
+  --color-stone: #E8DFD6;
+  --color-rose: #B67F93;
+  --color-rose-deep: #9A6278;
+  --color-ink: #2A3142;
+  --color-muted: #6B6F78;
+
+  /* monthly envelope colours */
+  --color-blush: #E9C3CB;
+  --color-sage: #C7D3BF;
+  --color-lavender: #D5CBE3;
+  --color-butter: #F1E2B0;
+  --color-babyblue: #C6D8E8;
+
+  --font-serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Nothing You Could Do", "Segoe Script", cursive;
+
+  --ease-paper: cubic-bezier(.22,.8,.26,1);
+  --shadow-paper: 0 1px 1px rgba(38,52,76,.04), 0 6px 14px -6px rgba(38,52,76,.14), 0 22px 40px -22px rgba(38,52,76,.22);
+  --shadow-lift: 0 2px 2px rgba(38,52,76,.05), 0 14px 26px -10px rgba(38,52,76,.2), 0 40px 60px -30px rgba(38,52,76,.28);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    font-size: 16.5px; line-height: 1.65;
+    overflow-x: hidden;
+    /* a whisper of paper grain (inline SVG noise — no image request) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.2 0 0 0 0 0.3 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1, h2, h3, h4 { @apply font-serif text-navy; font-weight: 500; letter-spacing: -0.01em; line-height: 1.08; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  em { font-style: italic; }
+  ::selection { background: var(--color-blush); color: var(--color-navy); }
+  :focus-visible { outline: 2px solid var(--color-rose-deep); outline-offset: 3px; border-radius: 6px; }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8; }
+  .eyebrow { @apply font-sans text-[11.5px] font-medium uppercase tracking-[0.28em] text-olive; }
+  .hand { font-family: var(--font-hand); @apply text-rose-deep; letter-spacing: 0; }
+  .display { @apply font-serif text-navy; font-size: clamp(2.6rem, 9.5vw, 5.4rem); line-height: .98; letter-spacing: -0.02em; }
+  .h-section { font-size: clamp(2rem, 6.4vw, 3.4rem); }
+  .lede { @apply text-[17.5px] leading-[1.7] text-navy-soft sm:text-[19px]; }
+
+  .btn { @apply relative inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium tracking-[0.01em] transition-[transform,background-color,box-shadow,color] duration-300 select-none; transition-timing-function: var(--ease-paper); }
+  .btn:active { transform: translateY(1px) scale(.99); }
+  .btn-primary { @apply bg-navy text-ivory; box-shadow: 0 10px 22px -12px rgba(38,52,76,.7); }
+  .btn-primary:hover { @apply bg-navy-soft; transform: translateY(-1px); box-shadow: 0 14px 26px -12px rgba(38,52,76,.7); }
+  .btn-ghost { @apply border border-navy/20 bg-ivory/60 text-navy backdrop-blur-sm; }
+  .btn-ghost:hover { @apply border-navy/40 bg-white; transform: translateY(-1px); }
+  .btn-rose { @apply bg-rose text-white; box-shadow: 0 10px 22px -12px rgba(154,98,120,.8); }
+  .btn-rose:hover { @apply bg-rose-deep; transform: translateY(-1px); }
+  .btn[disabled] { @apply cursor-not-allowed opacity-55; transform: none; }
+
+  .card-paper { @apply rounded-[22px] border border-stone bg-[#FFFDF9]; box-shadow: var(--shadow-paper); }
+  .rule { @apply h-px w-full bg-gradient-to-r from-transparent via-navy/15 to-transparent; }
+  .stamp-edge { -webkit-mask: radial-gradient(circle 4px at 4px 4px, transparent 98%, #000) -4px -4px / 12px 12px; mask: radial-gradient(circle 4px at 4px 4px, transparent 98%, #000) -4px -4px / 12px 12px; }
+
+  /* forms */
+  .field-label { @apply mb-1.5 block text-[14px] font-medium text-navy; }
+  .field { @apply block w-full rounded-[14px] border border-stone bg-white px-4 py-3 text-[16px] text-ink placeholder:text-muted/70 transition-colors; min-height: 50px; }
+  .field:focus { @apply border-rose outline-none; box-shadow: 0 0 0 4px rgba(182,127,147,.16); }
+  .field[aria-invalid="true"] { @apply border-[#C0566F]; }
+  .field-error { @apply mt-1.5 text-[13.5px] text-[#A3405A]; }
+  .check { @apply mt-1 h-5 w-5 shrink-0 rounded-[5px] border-stone accent-navy; }
+
+  .pill { @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium tracking-wide; }
+
+  /* gentle reveal fallback for no-JS/reduced motion handled in components */
+}
+
+/* ── Floating paper motion (CSS only: transform/opacity => compositor friendly) ── */
+@keyframes float-a { 0%,100% { transform: translate3d(0,0,0) rotate(var(--r,0deg)); } 50% { transform: translate3d(0,-14px,0) rotate(calc(var(--r,0deg) + 3deg)); } }
+@keyframes float-b { 0%,100% { transform: translate3d(0,0,0) rotate(var(--r,0deg)); } 50% { transform: translate3d(6px,-10px,0) rotate(calc(var(--r,0deg) - 4deg)); } }
+@keyframes drift { 0% { transform: translate3d(0,0,0) rotate(var(--r,0deg)); } 50% { transform: translate3d(-10px,-18px,0) rotate(calc(var(--r,0deg) + 6deg)); } 100% { transform: translate3d(0,0,0) rotate(var(--r,0deg)); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.float-a { animation: float-a 7s var(--ease-paper) infinite; }
+.float-b { animation: float-b 9s ease-in-out infinite; }
+.drift { animation: drift 12s ease-in-out infinite; }
+.skeleton { background: linear-gradient(90deg, #efe8de 0%, #f7f2ea 50%, #efe8de 100%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; border-radius: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
